@@ -8,6 +8,7 @@ import TestimonialsSection from "./components/sections/TestimonialsSection";
 import ValuePropSection from "./components/sections/ValuePropSection";
 import AudienceSection from "./components/sections/AudienceSection";
 import FAQSection from "./components/sections/FAQSection";
+import ContactSection from "./components/sections/ContactSection";
 import CTASection from "./components/sections/CTASection";
 import Footer from "./components/layout/Footer";
 import NeonCursorTrail from "./components/NeonCursorTrail";
@@ -99,6 +100,7 @@ function App() {
         <TestimonialsSection />
         <ValuePropSection />
         <FAQSection />
+        <ContactSection />
         <CTASection />
       </main>
       <Footer />

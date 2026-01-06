@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // Hook to detect if element is in viewport
 export const useIntersectionObserver = (options = {}) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
-  const ref = useRef();
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!ref.current) return;

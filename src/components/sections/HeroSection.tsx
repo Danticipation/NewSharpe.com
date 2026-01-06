@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Globe } from "../magicui/globe";
 import { Button } from "../shadcnui/button";
@@ -98,23 +98,27 @@ const HeroSection = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, delay: 3 }}
                     >
-                        <Button 
-                            size="lg" 
-                            className="cyber-button group bg-transparent border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 px-8 py-4 text-lg font-bold"
-                        >
-                            <Rocket className="mr-3 h-6 w-6" />
-                            Launch Your Project
-                            <ArrowRight className="ml-3 h-6 w-6 transition-transform duration-300 group-hover:translate-x-2" />
-                        </Button>
+                        <a href="#contact">
+                            <Button 
+                                size="lg" 
+                                className="cyber-button group bg-transparent border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 px-8 py-4 text-lg font-bold w-full sm:w-auto"
+                            >
+                                <Rocket className="mr-3 h-6 w-6" />
+                                Launch Your Project
+                                <ArrowRight className="ml-3 h-6 w-6 transition-transform duration-300 group-hover:translate-x-2" />
+                            </Button>
+                        </a>
                         
-                        <Button 
-                            size="lg" 
-                            variant="outline"
-                            className="border-2 border-pink-500 text-pink-400 hover:bg-pink-500/10 hover:text-pink-300 px-8 py-4 text-lg font-bold backdrop-blur-sm"
-                        >
-                            <BrainCircuit className="mr-3 h-6 w-6" />
-                            Explore Innovation
-                        </Button>
+                        <a href="#services">
+                            <Button 
+                                size="lg" 
+                                variant="outline"
+                                className="border-2 border-pink-500 text-pink-400 hover:bg-pink-500/10 hover:text-pink-300 px-8 py-4 text-lg font-bold backdrop-blur-sm w-full sm:w-auto"
+                            >
+                                <BrainCircuit className="mr-3 h-6 w-6" />
+                                Explore Innovation
+                            </Button>
+                        </a>
                     </motion.div>
                     
                     {/* Stats Counter */}

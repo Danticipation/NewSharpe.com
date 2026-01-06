@@ -1,6 +1,6 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { motion, useAnimation } from 'framer-motion';
-import { ArrowRight, Rocket, Zap, Star, Sparkles, Globe, Brain, Code } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Zap, Star, Sparkles, Globe, Brain, Code } from 'lucide-react';
 import { Button } from '../shadcnui/button';
 import { SparklesText } from '../magicui/sparkles-text';
 import { MagicCard } from '../magicui/magic-card';
@@ -13,7 +13,6 @@ const CTASection = () => {
   const [sectionRef, isInView] = useIntersectionObserver();
   const performanceMode = usePerformanceMode();
   const settings = getPerformanceSettings(performanceMode);
-  const [isHovering, setIsHovering] = useState(false);
 
   const stats = [
     { number: 100, suffix: '+', label: 'Projects Launched' },
@@ -46,7 +45,7 @@ const CTASection = () => {
   ];
 
   return (
-    <section ref={sectionRef} className="relative py-32 overflow-hidden bg-cyber-black">
+    <section ref={sectionRef as React.RefObject<HTMLElement>} className="relative py-32 overflow-hidden bg-cyber-black">
       {/* Conditional Background Effects Based on Performance */}
       {isInView && (
         <>
@@ -116,11 +115,13 @@ const CTASection = () => {
               whileTap={{ scale: 0.95 }}
               className="w-full sm:w-auto"
             >
-              <Button className="w-full sm:w-auto px-12 py-6 text-xl font-bold bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 rounded-2xl shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300">
-                <Sparkles className="mr-3 h-6 w-6" />
-                Transform Your Vision Into Reality
-                <Sparkles className="ml-3 h-6 w-6" />
-              </Button>
+              <a href="#contact">
+                <Button className="w-full sm:w-auto px-12 py-6 text-xl font-bold bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 rounded-2xl shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300">
+                  <Sparkles className="mr-3 h-6 w-6" />
+                  Transform Your Vision Into Reality
+                  <Sparkles className="ml-3 h-6 w-6" />
+                </Button>
+              </a>
             </motion.div>
 
             {/* Secondary Button */}
@@ -129,13 +130,15 @@ const CTASection = () => {
               whileTap={{ scale: 0.95 }}
               className="w-full sm:w-auto"
             >
-              <Button 
-                variant="outline"
-                className="w-full sm:w-auto px-8 py-6 text-lg font-bold border-2 border-pink-400 text-pink-300 bg-black/40 hover:bg-pink-400/10 hover:text-pink-200 rounded-2xl backdrop-blur-sm transition-all duration-300"
-              >
-                <Star className="mr-3 h-5 w-5" />
-                View Portfolio
-              </Button>
+              <a href="#services">
+                <Button 
+                  variant="outline"
+                  className="w-full sm:w-auto px-8 py-6 text-lg font-bold border-2 border-pink-400 text-pink-300 bg-black/40 hover:bg-pink-400/10 hover:text-pink-200 rounded-2xl backdrop-blur-sm transition-all duration-300"
+                >
+                  <Star className="mr-3 h-5 w-5" />
+                  View Services
+                </Button>
+              </a>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -217,7 +220,6 @@ const CTASection = () => {
         >
           <motion.p
             className="text-lg text-slate-400 max-w-2xl mx-auto"
-            animate={isHovering && settings.enableComplexEffects ? { scale: 1.02 } : { scale: 1 }}
           >
             Don't let your <span className="holographic-text">brilliant idea</span> stay just an idea.
             Join the ranks of visionaries who trusted NewSharpe Inc with their most ambitious projects.

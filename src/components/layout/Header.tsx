@@ -107,12 +107,12 @@ const Header = () => {
 
       {/* Holographic Border */}
       <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <BorderBeam size={100} duration={3} borderWidth={2} />
+        <BorderBeam size={100} duration={3} />
       </div>
     </motion.a>
   );
 
-  const NavLink = ({ link, index }) => (
+  const NavLink = ({ link, index }: { link: { name: string, href: string, icon: React.ElementType }, index: number }) => (
     <motion.div
       key={link.name}
       className="relative"
@@ -158,22 +158,25 @@ const Header = () => {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      <Button 
-        className="cyber-button relative overflow-hidden px-6 py-3 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 font-bold rounded-xl"
-      >
-        <Sparkles className="w-4 h-4 mr-2" />
-        Initialize Project
-        <ArrowRight className="w-4 h-4 ml-2" />
-        
-        {/* Button Animation */}
-        <motion.div 
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-          animate={{ x: ["-100%", "200%"] }}
-          transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-        />
-      </Button>
+      <a href="#contact">
+        <Button 
+          className="cyber-button relative overflow-hidden px-6 py-3 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 font-bold rounded-xl"
+        >
+          <Sparkles className="w-4 h-4 mr-2" />
+          Initialize Project
+          <ArrowRight className="w-4 h-4 ml-2" />
+          
+          {/* Button Animation */}
+          <motion.div 
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+            animate={{ x: ["-100%", "200%"] }}
+            transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+          />
+        </Button>
+      </a>
     </motion.div>
   );
+        
 
   const MobileMenu = () => (
     <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>

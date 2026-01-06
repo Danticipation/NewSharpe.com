@@ -1,13 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BentoCard, BentoGrid } from '../magicui/bento-grid';
-import { Briefcase, ClipboardPen, Code, LifeBuoy, PenTool, Rocket, Zap, Database, Globe, Cpu, Brain, Shield } from 'lucide-react';
+import { BentoGrid } from '../magicui/bento-grid';
+import { Briefcase, ClipboardPen, Code, PenTool, Rocket, Zap, Database, Globe, Brain, Shield } from 'lucide-react';
 import { MagicCard } from '../magicui/magic-card';
 import { NeonGradientCard } from '../magicui/neon-gradient-card';
 import { BorderBeam } from '../magicui/border-beam';
 import { Meteors } from '../magicui/meteors';
 import { RetroGrid } from '../magicui/retro-grid';
-import { AnimatedShinyText } from '../magicui/animated-shiny-text';
 
 const features = [
   {
@@ -228,13 +227,15 @@ const ServicesSection = () => {
                                         </div>
                                         
                                         {/* CTA Button */}
-                                        <motion.button 
-                                            className={`cyber-button w-full py-3 px-6 rounded-xl border-2 border-${feature.neonColor}-400 text-${feature.neonColor}-400 font-bold hover:bg-${feature.neonColor}-400/10 transition-all duration-300`}
-                                            whileHover={{ scale: 1.03 }}
-                                            whileTap={{ scale: 0.97 }}
-                                        >
-                                            {feature.cta}
-                                        </motion.button>
+                                        <a href="#contact" className="block w-full">
+                                            <motion.button 
+                                                className={`cyber-button w-full py-3 px-6 rounded-xl border-2 border-${feature.neonColor}-400 text-${feature.neonColor}-400 font-bold hover:bg-${feature.neonColor}-400/10 transition-all duration-300`}
+                                                whileHover={{ scale: 1.03 }}
+                                                whileTap={{ scale: 0.97 }}
+                                            >
+                                                {feature.cta}
+                                            </motion.button>
+                                        </a>
                                     </div>
                                 </NeonGradientCard>
                             </motion.div>
@@ -299,15 +300,17 @@ const ServicesSection = () => {
                     transition={{ duration: 0.8, delay: 1 }}
                     viewport={{ once: true }}
                 >
-                    <motion.button 
-                        className="cyber-button px-12 py-6 text-xl font-bold border-2 border-cyan-400 text-cyan-400 rounded-2xl hover:bg-cyan-400/10 transition-all duration-300"
-                        whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(0, 212, 255, 0.3)" }}
-                        whileTap={{ scale: 0.95 }}
-                    >
-                        <Zap className="inline-block w-6 h-6 mr-3" />
-                        Start Building the Future
-                        <Zap className="inline-block w-6 h-6 ml-3" />
-                    </motion.button>
+                    <a href="#contact">
+                        <motion.button 
+                            className="cyber-button px-12 py-6 text-xl font-bold border-2 border-cyan-400 text-cyan-400 rounded-2xl hover:bg-cyan-400/10 transition-all duration-300"
+                            whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(0, 212, 255, 0.3)" }}
+                            whileTap={{ scale: 0.95 }}
+                        >
+                            <Zap className="inline-block w-6 h-6 mr-3" />
+                            Start Building the Future
+                            <Zap className="inline-block w-6 h-6 ml-3" />
+                        </motion.button>
+                    </a>
                 </motion.div>
             </div>
         </section>
