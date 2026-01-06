@@ -89,7 +89,7 @@ function App() {
       </div>
 
       <Header />
-      <main className={isNeuralMode ? "bg-cyber-black" : "bg-white"}>
+      <main className={isNeuralMode ? "bg-cyber-black" : "bg-slate-950"}>
         <HeroSection />
         <ServicesSection />
         {/* Interactive Demo only shows in Neural Lab mode */}

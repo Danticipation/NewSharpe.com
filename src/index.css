@@ -58,45 +58,50 @@
   --exec-text-muted: #64748b;
 }
 
-/* Executive Suite Theme - Ultra Clean */
+/* Executive Suite Theme - Professional Dark */
 .executive-theme {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 3.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 3.9%;
-  --primary: 214 100% 50%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 215 19% 35%;
-  --secondary-foreground: 0 0% 98%;
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
 }
 
-/* Executive Suite Styling - Completely Clean */
+/* Executive Suite Styling - Professional Dark */
 .executive-theme main {
-  background: #ffffff !important;
-  color: var(--exec-text) !important;
+  background: #0f172a !important; /* Slate 900 */
+  color: #f8fafc !important; /* Slate 50 */
 }
 
 .executive-theme header {
-  background: rgba(255, 255, 255, 0.98) !important;
+  background: rgba(15, 23, 42, 0.9) !important; /* Slate 900 with opacity */
   backdrop-filter: blur(20px) !important;
-  border-bottom: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #1e293b !important; /* Slate 800 */
 }
 
 .executive-theme .cyber-card {
-  background: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
-  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.1) !important;
+  background: #1e293b !important; /* Slate 800 */
+  border: 1px solid #334155 !important; /* Slate 700 */
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.3) !important;
   backdrop-filter: none !important;
 }
 
-/* Remove ALL color effects - Pure blue/gray/white only */
+/* Remove ALL color effects - Professional Slate/Gold only */
 .executive-theme .holographic-text,
 .executive-theme .neon-text-cyan,
 .executive-theme .neon-text-green,
 .executive-theme .neon-text-pink,
 .executive-theme .neon-text-purple,
 .executive-theme .neon-text-orange {
-  background: linear-gradient(135deg, #64748b, #f08e32) !important;
+  background: linear-gradient(135deg, #94a3b8, #f1f5f9) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -104,13 +109,13 @@
   animation: none !important;
 }
 
-/* Convert ALL colorful elements to blue/gray */
+/* Convert ALL colorful elements to professional slate */
 .executive-theme .text-cyan-400,
 .executive-theme .text-green-400,
 .executive-theme .text-pink-400,
 .executive-theme .text-purple-400,
 .executive-theme .text-orange-400 {
-  color: #64748b !important;
+  color: #94a3b8 !important;
 }
 
 .executive-theme .border-cyan-400,
@@ -118,7 +123,7 @@
 .executive-theme .border-pink-400,
 .executive-theme .border-purple-400,
 .executive-theme .border-orange-400 {
-  border-color: #e5e7eb !important;
+  border-color: #334155 !important;
 }
 
 .executive-theme .bg-cyan-400\/10,
@@ -126,33 +131,33 @@
 .executive-theme .bg-pink-400\/10,
 .executive-theme .bg-purple-400\/10,
 .executive-theme .bg-orange-400\/10 {
-  background-color: rgb(59 130 246 / 0.05) !important;
+  background-color: rgb(148 163 184 / 0.1) !important;
 }
 
 /* Remove neon gradient cards completely */
 .executive-theme .neon-gradient-card {
-  background: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
-  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.1) !important;
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.3) !important;
 }
 
 .executive-theme .neon-gradient-card > div,
 .executive-theme .neon-gradient-card .cyber-card {
-  background: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
-  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.1) !important;
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.3) !important;
 }
 
 /* Clean service card styling */
 .executive-theme .bento-grid > div {
-  background: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
-  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.1) !important;
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.3) !important;
 }
 
 /* Remove all rainbow gradients */
 .executive-theme .bg-gradient-to-br {
-  background: #ffffff !important;
+  background: #0f172a !important;
 }
 
 .executive-theme .bg-gradient-to-r {
@@ -196,27 +201,27 @@
 .executive-theme h4,
 .executive-theme h5,
 .executive-theme h6 {
-  color: #1e293b !important;
+  color: #f8fafc !important;
 }
 
 .executive-theme p {
-  color: #64748b !important;
+  color: #94a3b8 !important;
 }
 
 .executive-theme .text-white {
-  color: #1e293b !important;
+  color: #f8fafc !important;
 }
 
 .executive-theme .text-slate-300,
 .executive-theme .text-slate-400 {
-  color: #64748b !important;
+  color: #94a3b8 !important;
 }
 
 /* Clean backgrounds */
 .executive-theme .bg-cyber-black,
 .executive-theme .bg-cyber-dark,
 .executive-theme .bg-cyber-darker {
-  background: #ffffff !important;
+  background: #0f172a !important;
 }
 
 /* Remove all glow effects */
@@ -230,21 +235,21 @@
 
 /* Professional footer */
 .executive-theme footer {
-  background: #64748b !important;
-  color: white !important;
-  border-top: 1px solid #e5e7eb !important;
+  background: #020617 !important; /* Slate 950 */
+  color: #f8fafc !important;
+  border-top: 1px solid #1e293b !important;
 }
 
 /* Ultra clean service cards */
 .executive-theme section#services .cyber-card {
-  background: #ffffff !important;
-  border: 2px solid #e5e7eb !important;
-  box-shadow: 0 8px 16px -6px rgb(0 0 0 / 0.1) !important;
+  background: #1e293b !important;
+  border: 2px solid #334155 !important;
+  box-shadow: 0 8px 16px -6px rgb(0 0 0 / 0.3) !important;
 }
 
 .executive-theme section#services .cyber-card:hover {
-  border-color: #64748b !important;
-  box-shadow: 0 12px 24px -6px rgb(59 130 246 / 0.15) !important;
+  border-color: #475569 !important;
+  box-shadow: 0 12px 24px -6px rgb(0 0 0 / 0.4) !important;
 }
 
 /* Remove all colorful icon backgrounds */
