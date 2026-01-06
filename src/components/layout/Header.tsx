@@ -50,6 +50,7 @@ const Header = () => {
     <motion.a 
       href="#home" 
       className="flex items-center space-x-3 relative group"
+      aria-label="NewSharpe Inc Home"
       whileHover={{ scale: 1.05 }}
       transition={{ type: "spring", stiffness: 400, damping: 10 }}
     >
@@ -121,9 +122,11 @@ const Header = () => {
     >
       <motion.a
         href={link.href}
+        aria-label={`Navigate to ${link.name}`}
         className={`
           flex items-center space-x-2 px-4 py-2 rounded-xl font-semibold transition-all duration-300 relative overflow-hidden
           ${hoveredLink === link.name ? 'neon-text-cyan bg-cyan-400/10' : 'text-slate-300 hover:text-white'}
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black
         `}
         whileHover={{ scale: 1.05, y: -2 }}
         transition={{ type: "spring", stiffness: 400, damping: 20 }}

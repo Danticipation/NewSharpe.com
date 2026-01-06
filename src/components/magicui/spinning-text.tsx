@@ -21,7 +21,7 @@ type SpinningTextProps = {
 const BASE_TRANSITION = {
   repeat: Infinity,
   ease: "linear",
-};
+} as const;
 
 const BASE_ITEM_VARIANTS = {
   hidden: {
@@ -57,7 +57,7 @@ export function SpinningText({
   const letters = children.split("");
   letters.push(" ");
 
-  const finalTransition = {
+  const finalTransition: Transition = {
     ...BASE_TRANSITION,
     ...transition,
     duration: (transition as { duration?: number })?.duration ?? duration,

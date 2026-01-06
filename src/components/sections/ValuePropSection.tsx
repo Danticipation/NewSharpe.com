@@ -34,9 +34,10 @@ const ValuePropSection = () => {
                     {valueProps.map((prop, index) => (
                         <MagicCard
                             key={index}
-                            className="flex flex-col items-center text-center p-8 cursor-pointer overflow-hidden bg-[radial-gradient(var(--mask-size)_at_var(--mouse-x)_var(--mouse-y),#262626,transparent)] shadow-2xl"
+                            className="flex flex-col items-center text-center p-8 cursor-pointer overflow-hidden bg-[radial-gradient(var(--mask-size)_at_var(--mouse-x)_var(--mouse-y),#262626,transparent)] shadow-2xl focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                            aria-label={prop.title}
                         >
-                            <prop.icon className="w-16 h-16 mb-6 text-slate-300" />
+                            <prop.icon className="w-16 h-16 mb-6 text-slate-300" aria-hidden="true" />
                             <h3 className="text-2xl font-bold text-white mb-4">{prop.title}</h3>
                             <p className="text-slate-400">{prop.description}</p>
                             <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_farthest-side_at_var(--mouse-x)_var(--mouse-y),_var(--gradient-color),transparent)]" />

@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useAnimation } from 'framer-motion';
-import { Play, Code, Terminal, Cpu, Zap, Brain, Sparkles, Rocket } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Play, Terminal, Cpu, Zap, Brain, Sparkles, Rocket } from 'lucide-react';
 import { Button } from '../shadcnui/button';
 import { HyperText } from '../magicui/hyper-text';
-import { CodeComparison } from '../magicui/code-comparison';
 import { InteractiveHoverButton } from '../magicui/interactive-hover-button';
 import { SparklesText } from '../magicui/sparkles-text';
 import { FlickeringGrid } from '../magicui/flickering-grid';
@@ -16,7 +15,6 @@ const InteractiveDemoSection = () => {
   const [output, setOutput] = useState('');
   const [typedCode, setTypedCode] = useState('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const controls = useAnimation();
 
   const demoProjects = [
     {
@@ -209,7 +207,18 @@ Quantum Advantage Achieved!`
     if (activeDemo === 2 && canvasRef.current) {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext('2d');
-      const nodes = [];
+      if (!ctx) return;
+
+      interface Node {
+        x: number;
+        y: number;
+        radius: number;
+        vx: number;
+        vy: number;
+        color: string;
+      }
+
+      const nodes: Node[] = [];
       
       // Create nodes
       for (let i = 0; i < 20; i++) {
@@ -224,6 +233,7 @@ Quantum Advantage Achieved!`
       }
       
       const animate = () => {
+        if (!ctx) return;
         ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
@@ -334,15 +344,16 @@ Quantum Advantage Achieved!`
             return (
               <InteractiveHoverButton
                 key={index}
-                text={demo.title}
-                className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
+                aria-label={`Select Demo: ${demo.title}`}
+                aria-pressed={activeDemo === index}
+                className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
                   activeDemo === index 
                     ? `neon-border-${demo.color} bg-${demo.color}-500/10` 
                     : 'border border-slate-600 hover:border-slate-400'
                 }`}
                 onClick={() => setActiveDemo(index)}
               >
-                <Icon className="w-5 h-5 mr-2" />
+                <Icon className="w-5 h-5 mr-2" aria-hidden="true" />
                 {demo.title}
               </InteractiveHoverButton>
             );
@@ -375,9 +386,10 @@ Quantum Advantage Achieved!`
               <Button 
                 onClick={runDemo}
                 disabled={isRunning}
-                className="cyber-button flex items-center gap-2 px-4 py-2 border border-green-400 text-green-400 hover:bg-green-400/10"
+                aria-label={isRunning ? 'Demo Running' : 'Execute Demo'}
+                className="cyber-button flex items-center gap-2 px-4 py-2 border border-green-400 text-green-400 hover:bg-green-400/10 focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               >
-                <Play className="w-4 h-4" />
+                <Play className="w-4 h-4" aria-hidden="true" />
                 {isRunning ? 'Running...' : 'Execute'}
               </Button>
             </div>
@@ -441,11 +453,12 @@ Quantum Advantage Achieved!`
           </p>
           
           <Button 
-            className="cyber-button px-12 py-6 text-xl font-bold border-2 border-purple-400 text-purple-400 rounded-2xl hover:bg-purple-400/10 transition-all duration-300"
+            aria-label="Start Your Project - Contact Us"
+            className="cyber-button px-12 py-6 text-xl font-bold border-2 border-purple-400 text-purple-400 rounded-2xl hover:bg-purple-400/10 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
-            <Rocket className="inline-block w-6 h-6 mr-3" />
+            <Rocket className="inline-block w-6 h-6 mr-3" aria-hidden="true" />
             Start Your Project
-            <Rocket className="inline-block w-6 h-6 ml-3" />
+            <Rocket className="inline-block w-6 h-6 ml-3" aria-hidden="true" />
           </Button>
         </motion.div>
       </div>

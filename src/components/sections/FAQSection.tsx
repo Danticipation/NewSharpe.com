@@ -32,10 +32,10 @@ const FAQSection = () => {
                     <h2 className="text-4xl font-bold tracking-tighter text-white">Frequently Asked Questions</h2>
                     <p className="mt-4 text-lg text-slate-400">Quick answers to common questions. For anything else, please contact us.</p>
                 </div>
-                <Accordion type="single" collapsible className="w-full">
+                <Accordion type="single" collapsible className="w-full" aria-label="Frequently Asked Questions">
                     {faqs.map((faq, index) => (
                         <AccordionItem key={index} value={`item-${index}`}>
-                            <AccordionTrigger className="text-lg text-left text-slate-100">{faq.question}</AccordionTrigger>
+                            <AccordionTrigger className="text-lg text-left text-slate-100 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black">{faq.question}</AccordionTrigger>
                             <AccordionContent className="text-slate-400">
                                 {faq.answer}
                             </AccordionContent>

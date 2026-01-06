@@ -227,9 +227,9 @@ const ServicesSection = () => {
                                         </div>
                                         
                                         {/* CTA Button */}
-                                        <a href="#contact" className="block w-full">
+                                        <a href="#contact" className="block w-full" aria-label={`${feature.cta} for ${feature.name}`}>
                                             <motion.button 
-                                                className={`cyber-button w-full py-3 px-6 rounded-xl border-2 border-${feature.neonColor}-400 text-${feature.neonColor}-400 font-bold hover:bg-${feature.neonColor}-400/10 transition-all duration-300`}
+                                                className={`cyber-button w-full py-3 px-6 rounded-xl border-2 border-${feature.neonColor}-400 text-${feature.neonColor}-400 font-bold hover:bg-${feature.neonColor}-400/10 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-${feature.neonColor}-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black`}
                                                 whileHover={{ scale: 1.03 }}
                                                 whileTap={{ scale: 0.97 }}
                                             >
@@ -300,15 +300,15 @@ const ServicesSection = () => {
                     transition={{ duration: 0.8, delay: 1 }}
                     viewport={{ once: true }}
                 >
-                    <a href="#contact">
+                    <a href="#contact" aria-label="Start Building the Future - Contact Us">
                         <motion.button 
-                            className="cyber-button px-12 py-6 text-xl font-bold border-2 border-cyan-400 text-cyan-400 rounded-2xl hover:bg-cyan-400/10 transition-all duration-300"
+                            className="cyber-button px-12 py-6 text-xl font-bold border-2 border-cyan-400 text-cyan-400 rounded-2xl hover:bg-cyan-400/10 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                             whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(0, 212, 255, 0.3)" }}
                             whileTap={{ scale: 0.95 }}
                         >
-                            <Zap className="inline-block w-6 h-6 mr-3" />
+                            <Zap className="inline-block w-6 h-6 mr-3" aria-hidden="true" />
                             Start Building the Future
-                            <Zap className="inline-block w-6 h-6 ml-3" />
+                            <Zap className="inline-block w-6 h-6 ml-3" aria-hidden="true" />
                         </motion.button>
                     </a>
                 </motion.div>

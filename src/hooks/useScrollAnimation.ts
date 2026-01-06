@@ -1,10 +1,10 @@
 
 import { useRef } from 'react';
-import { useInView, Variants } from 'framer-motion';
+import { useInView, Variants, UseInViewOptions } from 'framer-motion';
 
 interface ScrollAnimationOptions {
   once?: boolean;
-  margin?: string;
+  margin?: UseInViewOptions["margin"];
 }
 
 export const useScrollAnimation = (options: ScrollAnimationOptions = { once: true, margin: "-100px 0px" }) => {
@@ -31,7 +31,7 @@ export const useScrollAnimation = (options: ScrollAnimationOptions = { once: tru
     initial: "hidden",
     animate: isInView ? "visible" : "hidden",
     variants: customVariants || defaultVariants,
-    transition: { delay: delay * 0.1, ...(customVariants?.visible as any)?.transition }, // Stagger delay slightly
+    transition: { delay: delay * 0.1, ...(customVariants?.visible as Record<string, unknown>)?.transition as Record<string, unknown> }, // Stagger delay slightly
   });
 
   return { ref, isInView, getAnimationProps, defaultVariants };

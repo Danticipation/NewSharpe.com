@@ -19,9 +19,9 @@ const AudienceSection = () => {
                     Whether you're a solo inventor with a groundbreaking idea, a startup aiming to disrupt an industry, or a free mind looking to create something new, our team is your dedicated partner in bringing that concept to fruition.
                 </p>
                 <div className="mt-8">
-                    <a href="#contact" className="inline-flex items-center text-lg font-medium text-white group">
+                    <a href="#contact" aria-label="See if we're a good fit - Contact Us" className="inline-flex items-center text-lg font-medium text-white group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-black rounded-lg">
                         See if we're a good fit
-                        <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                        <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                     </a>
                 </div>
             </div>

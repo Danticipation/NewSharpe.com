@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useAnimation } from 'framer-motion';
-import { Github, Linkedin, Twitter, Lightbulb, Mail, MapPin, Phone, Send, Brain, Zap, Globe, Shield, Cpu, Eye, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Github, Linkedin, Twitter, Lightbulb, Mail, MapPin, Phone, Send, Brain, Zap, Globe, Shield, Cpu, Eye, ArrowRight, LucideIcon } from 'lucide-react';
 import { SparklesText } from '../magicui/sparkles-text';
 import { HyperText } from '../magicui/hyper-text';
 import { BorderBeam } from '../magicui/border-beam';
@@ -8,7 +8,6 @@ import { Meteors } from '../magicui/meteors';
 import { FlickeringGrid } from '../magicui/flickering-grid';
 import { Button } from '../shadcnui/button';
 import { Input } from '../shadcnui/input';
-import { cn } from '@/lib/utils';
 
 const Footer = () => {
     const [isScanning, setIsScanning] = useState(false);
@@ -64,7 +63,17 @@ const Footer = () => {
         if (canvasRef.current) {
             const canvas = canvasRef.current;
             const ctx = canvas.getContext('2d');
-            const nodes = [];
+            if (!ctx) return;
+
+            interface Node {
+                x: number;
+                y: number;
+                vx: number;
+                vy: number;
+                radius: number;
+                color: string;
+            }
+            const nodes: Node[] = [];
             
             // Create nodes
             for (let i = 0; i < 15; i++) {
@@ -79,6 +88,7 @@ const Footer = () => {
             }
 
             const animate = () => {
+                if (!ctx) return;
                 ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -137,7 +147,7 @@ const Footer = () => {
         return () => clearInterval(nodeInterval);
     }, [contactNodes.length]);
 
-    const handleNewsletterSubmit = (e) => {
+    const handleNewsletterSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         setIsScanning(true);
         setTimeout(() => {
@@ -225,7 +235,17 @@ const Footer = () => {
         </motion.div>
     );
 
-    const ContactNode = ({ node, index, isActive }) => (
+    interface ContactNodeProps {
+        node: {
+            icon: LucideIcon;
+            info: string;
+            type: string;
+            color: string;
+        };
+        isActive: boolean;
+    }
+
+    const ContactNode = ({ node, isActive }: ContactNodeProps) => (
         <motion.div
             className={`relative cyber-card p-6 transition-all duration-500 ${
                 isActive ? `border-${node.color}-400/50 bg-${node.color}-500/10` : 'border-slate-600/30'
@@ -305,6 +325,7 @@ const Footer = () => {
                             <motion.div 
                                 className="flex items-center space-x-3 mb-6"
                                 whileHover={{ scale: 1.05 }}
+                                aria-label="NewSharpe Inc"
                             >
                                 <div className="relative p-3 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-600/20 border border-cyan-400/50">
                                     <Lightbulb className={`h-8 w-8 ${isGlitching ? 'neon-text-pink' : 'neon-text-cyan'}`} />
@@ -333,8 +354,8 @@ const Footer = () => {
                                     { label: "Neural Network", status: "ONLINE", color: "green" },
                                     { label: "Quantum Core", status: "ACTIVE", color: "cyan" },
                                     { label: "AI Matrix", status: "OPTIMAL", color: "purple" }
-                                ].map((system, index) => (
-                                    <div key={index} className="flex items-center justify-between text-xs">
+                                ].map((system) => (
+                                    <div key={system.label} className="flex items-center justify-between text-xs">
                                         <span className="text-slate-500">{system.label}:</span>
                                         <span className={`neon-text-${system.color} font-mono font-bold`}>
                                             {system.status}
@@ -357,11 +378,12 @@ const Footer = () => {
                                     {section.title}
                                 </h3>
                                 <nav className="space-y-3">
-                                    {section.links.map((link, linkIndex) => (
+                                    {section.links.map((link) => (
                                         <motion.a
                                             key={link.name}
                                             href={link.href}
-                                            className="flex items-center space-x-3 text-slate-400 hover:text-white transition-all duration-300 group"
+                                            aria-label={`Navigate to ${link.name}`}
+                                            className="flex items-center space-x-3 text-slate-400 hover:text-white transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:rounded-lg"
                                             whileHover={{ x: 5 }}
                                         >
                                             <link.icon className="w-4 h-4 group-hover:neon-text-cyan transition-all duration-300" />
@@ -386,7 +408,6 @@ const Footer = () => {
                                     <ContactNode 
                                         key={index}
                                         node={node}
-                                        index={index}
                                         isActive={activeNode === index}
                                     />
                                 ))}
@@ -407,11 +428,12 @@ const Footer = () => {
                         <div className="flex flex-col lg:flex-row justify-between items-center gap-8">
                             {/* Social Links */}
                             <div className="flex space-x-6">
-                                {socialNetworks.map((social, index) => (
+                                {socialNetworks.map((social) => (
                                     <motion.a
                                         key={social.name}
                                         href={social.href}
-                                        className={`relative flex items-center space-x-3 p-4 rounded-xl cyber-card border border-${social.color}-400/30 hover:border-${social.color}-400/60 transition-all duration-300 group`}
+                                        aria-label={`Follow us on ${social.name}`}
+                                        className={`relative flex items-center space-x-3 p-4 rounded-xl cyber-card border border-${social.color}-400/30 hover:border-${social.color}-400/60 transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-${social.color}-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black`}
                                         whileHover={{ scale: 1.05, y: -5 }}
                                         transition={{ type: "spring", stiffness: 400 }}
                                     >

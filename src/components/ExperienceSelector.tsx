@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Building2, FlaskConical, ArrowRight, Sparkles, Briefcase, Brain } from 'lucide-react';
 import { Button } from './shadcnui/button';
@@ -112,7 +112,15 @@ const ExperienceSelector: React.FC<ExperienceSelectorProps> = ({ onSelectExperie
             return (
               <motion.div
                 key={experience.id}
-                className={`relative p-8 rounded-2xl border-2 transition-all duration-500 cursor-pointer backdrop-blur-xl ${
+                role="button"
+                aria-label={`Select ${experience.title}: ${experience.subtitle}`}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    onSelectExperience(experience.id as 'executive' | 'neural');
+                  }
+                }}
+                className={`relative p-8 rounded-2xl border-2 transition-all duration-500 cursor-pointer backdrop-blur-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-4 focus-visible:ring-offset-black ${
                   isHovered 
                     ? `${experience.colors.accent} ${experience.colors.glow} shadow-2xl scale-105` 
                     : 'border-slate-600 hover:border-slate-500'

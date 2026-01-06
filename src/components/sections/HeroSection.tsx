@@ -98,24 +98,24 @@ const HeroSection = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, delay: 3 }}
                     >
-                        <a href="#contact">
+                        <a href="#contact" aria-label="Launch Your Project - Contact Us">
                             <Button 
                                 size="lg" 
-                                className="cyber-button group bg-transparent border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 px-8 py-4 text-lg font-bold w-full sm:w-auto"
+                                className="cyber-button group bg-transparent border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 px-8 py-4 text-lg font-bold w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                             >
-                                <Rocket className="mr-3 h-6 w-6" />
+                                <Rocket className="mr-3 h-6 w-6" aria-hidden="true" />
                                 Launch Your Project
-                                <ArrowRight className="ml-3 h-6 w-6 transition-transform duration-300 group-hover:translate-x-2" />
+                                <ArrowRight className="ml-3 h-6 w-6 transition-transform duration-300 group-hover:translate-x-2" aria-hidden="true" />
                             </Button>
                         </a>
                         
-                        <a href="#services">
+                        <a href="#services" aria-label="Explore Innovation - Our Services">
                             <Button 
                                 size="lg" 
                                 variant="outline"
-                                className="border-2 border-pink-500 text-pink-400 hover:bg-pink-500/10 hover:text-pink-300 px-8 py-4 text-lg font-bold backdrop-blur-sm w-full sm:w-auto"
+                                className="border-2 border-pink-500 text-pink-400 hover:bg-pink-500/10 hover:text-pink-300 px-8 py-4 text-lg font-bold backdrop-blur-sm w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                             >
-                                <BrainCircuit className="mr-3 h-6 w-6" />
+                                <BrainCircuit className="mr-3 h-6 w-6" aria-hidden="true" />
                                 Explore Innovation
                             </Button>
                         </a>

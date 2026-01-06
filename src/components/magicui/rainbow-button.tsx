@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils";
 import React from "react";
 
-interface RainbowButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+type RainbowButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const RainbowButton = React.forwardRef<
   HTMLButtonElement,

@@ -115,11 +115,11 @@ const CTASection = () => {
               whileTap={{ scale: 0.95 }}
               className="w-full sm:w-auto"
             >
-              <a href="#contact">
-                <Button className="w-full sm:w-auto px-12 py-6 text-xl font-bold bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 rounded-2xl shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300">
-                  <Sparkles className="mr-3 h-6 w-6" />
+              <a href="#contact" aria-label="Transform Your Vision Into Reality - Contact Us">
+                <Button className="w-full sm:w-auto px-12 py-6 text-xl font-bold bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 rounded-2xl shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+                  <Sparkles className="mr-3 h-6 w-6" aria-hidden="true" />
                   Transform Your Vision Into Reality
-                  <Sparkles className="ml-3 h-6 w-6" />
+                  <Sparkles className="ml-3 h-6 w-6" aria-hidden="true" />
                 </Button>
               </a>
             </motion.div>
@@ -130,12 +130,12 @@ const CTASection = () => {
               whileTap={{ scale: 0.95 }}
               className="w-full sm:w-auto"
             >
-              <a href="#services">
+              <a href="#services" aria-label="View Our Services">
                 <Button 
                   variant="outline"
-                  className="w-full sm:w-auto px-8 py-6 text-lg font-bold border-2 border-pink-400 text-pink-300 bg-black/40 hover:bg-pink-400/10 hover:text-pink-200 rounded-2xl backdrop-blur-sm transition-all duration-300"
+                  className="w-full sm:w-auto px-8 py-6 text-lg font-bold border-2 border-pink-400 text-pink-300 bg-black/40 hover:bg-pink-400/10 hover:text-pink-200 rounded-2xl backdrop-blur-sm transition-all duration-300 focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
-                  <Star className="mr-3 h-5 w-5" />
+                  <Star className="mr-3 h-5 w-5" aria-hidden="true" />
                   View Services
                 </Button>
               </a>

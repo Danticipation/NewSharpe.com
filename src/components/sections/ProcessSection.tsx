@@ -1,13 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useAnimation, useInView } from 'framer-motion';
-import { AnimatedBeam } from '../magicui/animated-beam';
-import { BrainCircuit, DraftingCompass, Lightbulb, Rocket, TestTube, Zap, ArrowRight, CheckCircle } from 'lucide-react';
+import { motion, useInView } from 'framer-motion';
+import { BrainCircuit, DraftingCompass, Lightbulb, Rocket, TestTube, Zap, ArrowRight, CheckCircle, LucideIcon } from 'lucide-react';
 import { SparklesText } from '../magicui/sparkles-text';
 import { BorderBeam } from '../magicui/border-beam';
 import { Meteors } from '../magicui/meteors';
 import { RetroGrid } from '../magicui/retro-grid';
 import { FlickeringGrid } from '../magicui/flickering-grid';
-import { cn } from '@/lib/utils';
 
 const ProcessSection = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -15,7 +13,17 @@ const ProcessSection = () => {
     const [activeStep, setActiveStep] = useState(0);
     const [progress, setProgress] = useState(0);
 
-    const processSteps = [
+    interface ProcessStep {
+        icon: LucideIcon;
+        title: string;
+        subtitle: string;
+        description: string;
+        duration: string;
+        color: string;
+        glowColor: string;
+    }
+
+    const processSteps: ProcessStep[] = [
         { 
             icon: Lightbulb, 
             title: "Neural Ideation Discovery", 
@@ -75,10 +83,26 @@ const ProcessSection = () => {
         return () => clearInterval(interval);
     }, [isInView, processSteps.length]);
 
-    const NeuralNode = ({ step, index, isActive, isCompleted }) => {
+    interface NeuralNodeProps {
+        step: ProcessStep;
+        index: number;
+        isActive: boolean;
+        isCompleted: boolean;
+    }
+
+    const NeuralNode = ({ step, index, isActive, isCompleted }: NeuralNodeProps) => {
         return (
             <motion.div
-                className="relative group cursor-pointer"
+                role="button"
+                aria-pressed={isActive}
+                aria-label={`Process Step ${index + 1}: ${step.title}`}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        setActiveStep(index);
+                    }
+                }}
+                className="relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-4 focus-visible:ring-offset-black rounded-full"
                 initial={{ opacity: 0, scale: 0, rotateY: -90 }}
                 animate={isInView ? { 
                     opacity: 1, 
@@ -115,7 +139,6 @@ const ProcessSection = () => {
                             <BorderBeam 
                                 size={100} 
                                 duration={3} 
-                                borderWidth={2}
                                 colorFrom={step.glowColor}
                                 colorTo={step.glowColor}
                             />
@@ -165,7 +188,13 @@ const ProcessSection = () => {
         );
     };
 
-    const StepDetails = ({ step, index, isActive }) => {
+    interface StepDetailsProps {
+        step: ProcessStep;
+        index: number;
+        isActive: boolean;
+    }
+
+    const StepDetails = ({ step, index, isActive }: StepDetailsProps) => {
         if (!isActive) return null;
 
         return (
@@ -342,16 +371,17 @@ const ProcessSection = () => {
                         </div>
                         
                         <motion.button 
-                            className="cyber-button px-8 py-3 text-lg font-bold border-2 border-cyan-400 text-cyan-400 rounded-xl hover:bg-cyan-400/10 transition-all duration-300"
+                            aria-label="Initialize Process"
+                            className="cyber-button px-8 py-3 text-lg font-bold border-2 border-cyan-400 text-cyan-400 rounded-xl hover:bg-cyan-400/10 transition-all duration-300 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                             whileHover={{ 
                                 scale: 1.05,
                                 boxShadow: "0 0 30px rgba(0, 212, 255, 0.5)"
                             }}
                             whileTap={{ scale: 0.95 }}
                         >
-                            <Zap className="inline-block w-5 h-5 mr-2" />
+                            <Zap className="inline-block w-5 h-5 mr-2" aria-hidden="true" />
                             Initialize Process
-                            <ArrowRight className="inline-block w-5 h-5 ml-2" />
+                            <ArrowRight className="inline-block w-5 h-5 ml-2" aria-hidden="true" />
                         </motion.button>
                     </motion.div>
                 </div>

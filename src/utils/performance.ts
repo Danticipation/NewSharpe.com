@@ -1,8 +1,21 @@
 // Performance optimization utilities
 import { useEffect, useRef, useState } from 'react';
 
+export type PerformanceMode = 'low' | 'medium' | 'high';
+
+export interface PerformanceSettings {
+  particles: number;
+  meteors: number;
+  sparkles: number;
+  animationDuration: number;
+  enableComplexEffects: boolean;
+  enableCanvasAnimations: boolean;
+  enableMatrixRain: boolean;
+  enableScanLines: boolean;
+}
+
 // Hook to detect if element is in viewport
-export const useIntersectionObserver = (options = {}) => {
+export const useIntersectionObserver = (options: IntersectionObserverInit = {}) => {
   const [isIntersecting, setIsIntersecting] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
@@ -22,25 +35,32 @@ export const useIntersectionObserver = (options = {}) => {
     return () => observer.disconnect();
   }, []);
 
-  return [ref, isIntersecting];
+  return [ref, isIntersecting] as const;
 };
 
 // Hook to detect user's device performance preference
 export const usePerformanceMode = () => {
-  const [performanceMode, setPerformanceMode] = useState('medium');
+  const [performanceMode, setPerformanceMode] = useState<PerformanceMode>('medium');
 
   useEffect(() => {
     // Check localStorage first
     const savedMode = localStorage.getItem('performanceMode');
-    if (savedMode) {
-      setPerformanceMode(savedMode);
+    if (savedMode && (savedMode === 'low' || savedMode === 'medium' || savedMode === 'high')) {
+      setPerformanceMode(savedMode as PerformanceMode);
       return;
     }
 
     // Auto-detect based on device capabilities
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const deviceMemory = (navigator as any).deviceMemory || 4;
-    const connection = (navigator as any).connection;
+    
+    // Use type assertion for non-standard navigator properties
+    const nav = navigator as Navigator & { 
+      deviceMemory?: number; 
+      connection?: { effectiveType: string }; 
+    };
+    
+    const deviceMemory = nav.deviceMemory || 4;
+    const connection = nav.connection;
     const isSlowConnection = connection && (connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g');
     
     if (prefersReducedMotion || deviceMemory < 4 || isSlowConnection) {
@@ -56,10 +76,13 @@ export const usePerformanceMode = () => {
 };
 
 // Hook to throttle animations based on performance
-export const useAnimationThrottle = (callback, delay = 16) => {
+export const useAnimationThrottle = <Args extends unknown[]>(
+  callback: (...args: Args) => void,
+  delay = 16
+) => {
   const lastRun = useRef(Date.now());
 
-  return (...args) => {
+  return (...args: Args) => {
     if (Date.now() - lastRun.current >= delay) {
       callback(...args);
       lastRun.current = Date.now();
@@ -68,8 +91,8 @@ export const useAnimationThrottle = (callback, delay = 16) => {
 };
 
 // Performance settings based on device capability
-export const getPerformanceSettings = (mode) => {
-  const settings = {
+export const getPerformanceSettings = (mode: PerformanceMode | string): PerformanceSettings => {
+  const settings: Record<PerformanceMode, PerformanceSettings> = {
     low: {
       particles: 8,
       meteors: 2,
@@ -102,5 +125,5 @@ export const getPerformanceSettings = (mode) => {
     }
   };
 
-  return settings[mode] || settings.medium;
+  return settings[mode as PerformanceMode] || settings.medium;
 };

@@ -96,51 +96,54 @@ const ContactSection = () => {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="space-y-2">
-                    <label className="text-sm font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2">
-                      <User className="w-4 h-4" /> Identity
+                    <label htmlFor="name" className="text-sm font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2">
+                      <User className="w-4 h-4" aria-hidden="true" /> Identity
                     </label>
                     <Input 
+                      id="name"
                       required
                       name="name"
                       placeholder="Your Name"
                       value={formData.name}
                       onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="bg-black/40 border-slate-700 text-white placeholder:text-slate-600 focus:border-cyan-400 transition-all h-12"
+                      className="bg-black/40 border-slate-700 text-white placeholder:text-slate-600 focus:border-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all h-12"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2">
-                      <Mail className="w-4 h-4" /> Frequency
+                    <label htmlFor="email" className="text-sm font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2">
+                      <Mail className="w-4 h-4" aria-hidden="true" /> Frequency
                     </label>
                     <Input 
+                      id="email"
                       required
                       type="email"
                       name="email"
                       placeholder="your@email.com"
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="bg-black/40 border-slate-700 text-white placeholder:text-slate-600 focus:border-cyan-400 transition-all h-12"
+                      className="bg-black/40 border-slate-700 text-white placeholder:text-slate-600 focus:border-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all h-12"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4" /> Transmission Data
+                  <label htmlFor="message" className="text-sm font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4" aria-hidden="true" /> Transmission Data
                   </label>
                   <Textarea 
+                    id="message"
                     required
                     name="message"
                     placeholder="Describe your vision..."
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="bg-black/40 border-slate-700 text-white placeholder:text-slate-600 focus:border-cyan-400 transition-all min-h-[150px] resize-none"
+                    className="bg-black/40 border-slate-700 text-white placeholder:text-slate-600 focus:border-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all min-h-[150px] resize-none"
                   />
                 </div>
 
                 {formState === 'error' && (
-                  <div className="flex items-center gap-2 text-red-400 bg-red-400/10 p-4 rounded-lg border border-red-400/20">
-                    <AlertCircle className="w-5 h-5" />
+                  <div role="alert" className="flex items-center gap-2 text-red-400 bg-red-400/10 p-4 rounded-lg border border-red-400/20">
+                    <AlertCircle className="w-5 h-5" aria-hidden="true" />
                     <span>Transmission failed. Please check your connection and try again.</span>
                   </div>
                 )}
@@ -148,7 +151,7 @@ const ContactSection = () => {
                 <Button 
                   type="submit"
                   disabled={formState === 'submitting'}
-                  className="w-full py-8 text-xl font-bold bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 rounded-xl shadow-lg hover:shadow-cyan-500/25 transition-all duration-300 group"
+                  className="w-full py-8 text-xl font-bold bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white border-0 rounded-xl shadow-lg hover:shadow-cyan-500/25 transition-all duration-300 group focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 >
                   {formState === 'submitting' ? (
                     <span className="flex items-center gap-3">

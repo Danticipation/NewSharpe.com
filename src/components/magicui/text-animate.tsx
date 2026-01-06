@@ -315,10 +315,16 @@ export function TextAnimate(initialProps: TextAnimateProps) {
   } = initialProps;
 
   // Explicitly type MotionizedComponent to simplify type inference at usage site
-  const MotionizedComponent: React.FC<MotionProps & { className?: string; viewport?: { once?: boolean }; [key: string]: any }> =
+  const MotionizedComponent: React.FC<
+    MotionProps & {
+      className?: string;
+      viewport?: { once?: boolean };
+      [key: string]: unknown;
+    }
+  > =
     typeof Component === "string"
-      ? (motion[Component as keyof typeof motion] as any) // Cast to any to bypass complex type resolution here
-      : (motion(Component as React.ComponentType<any>) as any); // Same for custom components
+      ? (motion[Component as keyof typeof motion] as unknown as React.FC<MotionProps>) // Cast to unknown then to FC to bypass complex type resolution here
+      : (motion(Component as React.ComponentType<object>) as unknown as React.FC<MotionProps>); // Same for custom components
 
   let segments: (string | ReactNode)[];
   let effectiveBy = by; // Use 'by' for string children, or a default for ReactNode children
@@ -394,8 +400,10 @@ export function TextAnimate(initialProps: TextAnimateProps) {
         ? containerMotionVariants.hidden
         : defaultItemVariants.hidden || {}; // Ensure hidden is an object (Target)
 
-    const { transition: _showTransition, ...showItemTarget } = showState;
-    const { transition: _exitTransition, ...exitItemTarget } = exitState;
+    const showItemTarget = { ...showState };
+    delete showItemTarget.transition;
+    const exitItemTarget = { ...exitState };
+    delete exitItemTarget.transition;
     
     itemMotionVariants = {
       hidden: hiddenItemStateTarget as TargetAndTransition, // Treat as Target for items

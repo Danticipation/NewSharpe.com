@@ -4,7 +4,6 @@ import { Marquee } from '../magicui/marquee';
 import { BorderBeam } from '../magicui/border-beam';
 import { MagicCard } from '../magicui/magic-card';
 import { FlickeringGrid } from '../magicui/flickering-grid';
-import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '../shadcnui/avatar';
 import { Brain, Zap, TrendingUp, Shield, Cpu, Eye, BarChart3 } from 'lucide-react';
 import { useIntersectionObserver, usePerformanceMode, getPerformanceSettings } from '../../utils/performance';
@@ -96,7 +95,14 @@ const cyberpunkTestimonials = [
   },
 ];
 
-const NeuralAvatar = ({ img, name, isGenerating = false, enableAnimations = true }) => {
+interface NeuralAvatarProps {
+  img: string;
+  name: string;
+  isGenerating?: boolean;
+  enableAnimations?: boolean;
+}
+
+const NeuralAvatar = ({ img, name, isGenerating = false, enableAnimations = true }: NeuralAvatarProps) => {
   return (
     <div className="relative">
       <div className={`relative overflow-hidden rounded-full ${isGenerating && enableAnimations ? 'animate-pulse' : ''}`}>
@@ -158,7 +164,13 @@ const NeuralAvatar = ({ img, name, isGenerating = false, enableAnimations = true
   );
 };
 
-const SentimentAnalysis = ({ sentiment, neuralCompatibility, projectSuccess }) => {
+interface SentimentAnalysisProps {
+  sentiment: number;
+  neuralCompatibility: number;
+  projectSuccess: number;
+}
+
+const SentimentAnalysis = ({ sentiment, neuralCompatibility, projectSuccess }: SentimentAnalysisProps) => {
   return (
     <div className="space-y-2 text-xs">
       <div className="flex justify-between items-center">
@@ -177,22 +189,37 @@ const SentimentAnalysis = ({ sentiment, neuralCompatibility, projectSuccess }) =
   );
 };
 
+interface CyberpunkReviewCardProps {
+  name: string;
+  title: string;
+  company: string;
+  username: string;
+  body: string;
+  img: string;
+  sentiment: number;
+  neuralCompatibility: number;
+  projectSuccess: number;
+  rating: number;
+  location: string;
+  industry: string;
+  isGenerating?: boolean;
+  enableAnimations?: boolean;
+}
+
 const CyberpunkReviewCard = ({
   name,
   title,
   company,
-  username,
   body,
   img,
   sentiment,
   neuralCompatibility,
   projectSuccess,
-  rating,
   location,
   industry,
   isGenerating = false,
   enableAnimations = true
-}) => {
+}: CyberpunkReviewCardProps) => {
   const [isGlitching, setIsGlitching] = useState(false);
 
   useEffect(() => {
@@ -457,8 +484,9 @@ const TestimonialsSection = () => {
                   className="cyber-card p-6 text-center relative overflow-hidden"
                   whileHover={settings.enableComplexEffects ? { scale: 1.03, rotateY: 2 } : {}}
                   transition={{ type: "spring", stiffness: 300 }}
+                  aria-label={`${stat.label}: ${stat.value}`}
                 >
-                  <stat.icon className={`w-8 h-8 mx-auto mb-3 neon-text-${stat.color}`} />
+                  <stat.icon className={`w-8 h-8 mx-auto mb-3 neon-text-${stat.color}`} aria-hidden="true" />
                   <div className={`text-2xl font-black neon-text-${stat.color} mb-1`}>
                     {stat.value}
                   </div>

@@ -65,7 +65,9 @@ const PerformanceControl = () => {
                   <motion.button
                     key={mode.id}
                     onClick={() => handleModeChange(mode.id)}
-                    className={`w-full p-4 rounded-xl border-2 transition-all duration-300 text-left ${
+                    aria-label={`Set performance to ${mode.name}: ${mode.description}`}
+                    aria-pressed={isActive}
+                    className={`w-full p-4 rounded-xl border-2 transition-all duration-300 text-left focus-visible:ring-2 focus-visible:ring-${mode.color}-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
                       isActive
                         ? `border-${mode.color}-400 bg-${mode.color}-500/10`
                         : 'border-slate-600 hover:border-slate-400 bg-slate-800/50'
@@ -120,9 +122,11 @@ const PerformanceControl = () => {
       >
         <Button
           onClick={() => setIsOpen(!isOpen)}
-          className="w-14 h-14 rounded-full cyber-button bg-gradient-to-r from-cyan-500 to-purple-600 border-0 p-0 hover:shadow-lg hover:shadow-cyan-500/25"
+          aria-label={isOpen ? "Close Performance Settings" : "Open Performance Settings"}
+          aria-expanded={isOpen}
+          className="w-14 h-14 rounded-full cyber-button bg-gradient-to-r from-cyan-500 to-purple-600 border-0 p-0 hover:shadow-lg hover:shadow-cyan-500/25 focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          <Settings className={`w-6 h-6 text-white transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
+          <Settings className={`w-6 h-6 text-white transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true" />
         </Button>
       </motion.div>
     </div>
