@@ -53,9 +53,9 @@ const Footer = () => {
     ];
 
     const contactNodes = [
-        { icon: Mail, info: "neural@newsharpe.inc", type: "Email Interface", color: "cyan" },
-        { icon: Phone, info: "+1 (555) NEURAL", type: "Voice Channel", color: "green" },
-        { icon: MapPin, info: "Neo Silicon Valley, CA", type: "Physical Node", color: "purple" },
+        { icon: Mail, info: "Daniel@NewSharpe.com", type: "Email Interface", color: "cyan" },
+        { icon: Phone, info: "+1 (480) 261-0071", type: "Voice Channel", color: "green" },
+        { icon: MapPin, info: "Scottsdale, AZ", type: "Physical Node", color: "purple" },
     ];
 
     // Neural network canvas animation
