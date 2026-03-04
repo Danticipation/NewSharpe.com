@@ -30,6 +30,13 @@
     </noscript>
 
     <div id="root"></div>
+    <!-- Hidden form for Netlify Forms detection (SPA workaround) -->
+    <form name="contact" data-netlify="true" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="hidden" name="form-name" value="contact" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
