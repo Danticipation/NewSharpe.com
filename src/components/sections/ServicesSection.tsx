@@ -121,7 +121,7 @@ const additionalServices = [
 
 const ServicesSection = () => {
     return (
-        <section id="services" className="py-32 relative overflow-hidden bg-cyber-dark">
+        <section id="services" className="py-32 md:py-48 relative overflow-hidden bg-cyber-dark">
             {/* Background Effects */}
             <RetroGrid className="absolute inset-0 opacity-20" />
             <div className="neural-network" />
