@@ -20,7 +20,7 @@ const HeroSection = () => {
     ];
 
     return (
-        <section id="home" className="relative w-full h-screen flex items-center justify-center overflow-hidden bg-cyber-black">
+        <section id="home" className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-cyber-black py-16">
             {/* Matrix Rain Background */}
             <div className="matrix-rain" />
             
@@ -66,7 +66,7 @@ const HeroSection = () => {
                             </span>
                         </span>
                         <span className="block mt-4">
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-purple-600">
+                            <span className="holographic-text glitch-text" data-text="From Idea">
                                 to
                             </span>
                         </span>
@@ -123,7 +123,7 @@ const HeroSection = () => {
                     
                     {/* Stats Counter */}
                     <motion.div 
-                        className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
+                        className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto"
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, delay: 3.5 }}
@@ -136,11 +136,11 @@ const HeroSection = () => {
                         ].map((stat, index) => (
                             <motion.div 
                                 key={index}
-                                className="cyber-card p-6 text-center"
+                                className="cyber-card p-6 text-center overflow-visible"
                                 whileHover={{ scale: 1.05, rotateY: 5 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
                             >
-                                <div className={`text-3xl md:text-4xl font-black mb-2 ${stat.color}`}>
+                                <div className={`text-3xl md:text-4xl font-black mb-2 ${stat.color} overflow-visible`}>
                                     {stat.number}
                                 </div>
                                 <div className="text-slate-400 text-sm font-medium uppercase tracking-wider">
