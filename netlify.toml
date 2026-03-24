@@ -15,6 +15,11 @@
   targetPort = 5173
 
 [[redirects]]
+  from = "/googlea6c693312d170d51.html"
+  to = "/googlea6c693312d170d51.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
